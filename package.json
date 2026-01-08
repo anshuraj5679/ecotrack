@@ -1,0 +1,22 @@
+{
+  "name": "ecotrack-fullstack",
+  "version": "1.0.0",
+  "description": "EcoTrack - Personal & Community Waste Tracking System",
+  "main": "index.js",
+  "scripts": {
+    "setup": "node setup.js",
+    "install-all": "npm install && cd server && npm install && cd ../client && npm install",
+    "dev": "node dev.js",
+    "server": "cd server && npm start",
+    "client": "cd client && npm start",
+    "build": "cd client && npm run build",
+    "start": "node dev.js",
+    "test": "echo \"No tests specified\" && exit 0"
+  },
+  "keywords": ["waste-tracking", "sustainability", "react", "nodejs", "supabase"],
+  "author": "EcoTrack Team",
+  "license": "MIT",
+  "devDependencies": {
+    "concurrently": "^7.6.0"
+  }
+}

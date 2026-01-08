@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoTrack - Development Portal</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+        }
+        
+        .container {
+            text-align: center;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 3rem;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            max-width: 600px;
+        }
+        
+        .logo {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: #fff;
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+        
+        .buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 2rem;
+        }
+        
+        .btn {
+            padding: 1rem 2rem;
+            background: rgba(255, 255, 255, 0.2);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 10px;
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-2px);
+        }
+        
+        .btn-primary {
+            background: #4CAF50;
+            border-color: #4CAF50;
+        }
+        
+        .btn-primary:hover {
+            background: #45a049;
+        }
+        
+        .status {
+            margin-top: 2rem;
+            padding: 1rem;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+        }
+        
+        .commands {
+            text-align: left;
+            background: rgba(0, 0, 0, 0.2);
+            padding: 1.5rem;
+            border-radius: 10px;
+            margin-top: 2rem;
+            font-family: 'Courier New', monospace;
+        }
+        
+        .commands h3 {
+            margin-bottom: 1rem;
+            color: #4CAF50;
+        }
+        
+        .commands code {
+            display: block;
+            margin: 0.5rem 0;
+            padding: 0.5rem;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 5px;
+        }
+        
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+        
+        .feature {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 1rem;
+            border-radius: 10px;
+        }
+        
+        .feature-icon {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="logo">🌱</div>
+        <h1>EcoTrack</h1>
+        <p class="subtitle">Personal & Community Waste Tracking System</p>
+        
+        <div class="buttons">
+            <a href="http://localhost:3000" class="btn btn-primary" target="_blank">
+                🌐 Open Application
+            </a>
+            <a href="http://localhost:5000/api/health" class="btn" target="_blank">
+                🔧 Check API Status
+            </a>
+            <button class="btn" onclick="window.location.reload()">
+                🔄 Refresh
+            </button>
+        </div>
+        
+        <div class="status">
+            <h3>🚀 Quick Start Commands</h3>
+            <div class="commands">
+                <h3>Terminal Commands:</h3>
+                <code>npm run setup     # Install all dependencies</code>
+                <code>npm start        # Start both server & client</code>
+                <code>npm run server   # Start only server</code>
+                <code>npm run client   # Start only client</code>
+                <code>node dev.js      # Development mode with logs</code>
+            </div>
+        </div>
+        
+        <div class="features">
+            <div class="feature">
+                <div class="feature-icon">🔐</div>
+                <h4>Authentication</h4>
+                <p>Secure login & signup</p>
+            </div>
+            <div class="feature">
+                <div class="feature-icon">📊</div>
+                <h4>Analytics</h4>
+                <p>Interactive charts</p>
+            </div>
+            <div class="feature">
+                <div class="feature-icon">🏆</div>
+                <h4>Leaderboard</h4>
+                <p>Community rankings</p>
+            </div>
+            <div class="feature">
+                <div class="feature-icon">🌍</div>
+                <h4>Impact Tracking</h4>
+                <p>CO₂ & landfill metrics</p>
+            </div>
+        </div>
+        
+        <div class="status">
+            <p><strong>Frontend:</strong> http://localhost:3000</p>
+            <p><strong>Backend API:</strong> http://localhost:5000</p>
+            <p><strong>Database:</strong> Supabase (configured)</p>
+        </div>
+    </div>
+    
+    <script>
+        // Check if servers are running
+        async function checkStatus() {
+            try {
+                const response = await fetch('http://localhost:5000/api/health');
+                if (response.ok) {
+                    document.querySelector('.status').innerHTML += '<p style="color: #4CAF50;">✅ Server is running</p>';
+                }
+            } catch (error) {
+                document.querySelector('.status').innerHTML += '<p style="color: #ff6b6b;">❌ Server not running - use: npm start</p>';
+            }
+        }
+        
+        checkStatus();
+    </script>
+</body>
+</html>
